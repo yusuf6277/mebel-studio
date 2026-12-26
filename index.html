@@ -1752,16 +1752,532 @@ html, body {
 }
 
 @media print {
-  .sidebar, .topbar, .subbar, .head-actions, .btn {
+  .sidebar, .topbar, .subbar, .head-actions, .btn, .tz-form-col {
     display: none !important;
   }
-  .app-shell {
-    display: block;
-    height: auto;
+  .app-shell, .main-area, .page-view.active, .tz-layout {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
   }
-  body, .panel-card, .sheet-card {
+  body, .panel-card, .sheet-card, .a4-sheet {
     background: #fff !important;
     color: #000 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ==========================================================================
+   JOYLAN PRO FEATURES: ZAMER, 2D BLUEPRINT, TZ/TAKLIF A4 PDF, COMPARE SLIDER
+   ========================================================================== */
+.zamer-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.zamer-ok {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #6ee7b7;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.zamer-warn {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fcd34d;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.zamer-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.zamer-drawings-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 16px;
+}
+.blueprint-box {
+  background: #0C2C7C;
+  border: 1.5px solid #324461;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 6px;
+}
+.joylan-bp-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+
+/* TZ & TAKLIF A4 PREVIEW */
+.tz-layout {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.tz-form-col {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.tz-preview-col {
+  overflow-x: auto;
+}
+
+.a4-sheet {
+  background: #FBF7EE;
+  color: #17202F;
+  border: 1.5px solid #DAD0BC;
+  border-radius: 10px;
+  padding: 26px 30px;
+  max-width: 920px;
+  margin: 0 auto;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  font-family: var(--font);
+}
+
+/* Joylan Architectural Title-Block Stamp */
+.joylan-stamp {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  border: 1.5px solid #17202F;
+  background: #F1E9DA;
+  margin-bottom: 20px;
+}
+.joylan-stamp > div {
+  padding: 10px 14px;
+  border-right: 1.5px solid #17202F;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.joylan-stamp > div:last-child {
+  border-right: 0;
+}
+.joylan-stamp .js-brand {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.js-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  background: #0C2C7C;
+  color: #fff;
+  font-weight: 800;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.js-brand strong {
+  display: block;
+  font-size: 14px;
+  color: #17202F;
+}
+.js-brand span {
+  display: block;
+  font-size: 11px;
+  color: #625F58;
+}
+.joylan-stamp small {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #625F58;
+}
+.joylan-stamp b {
+  font-size: 16px;
+  font-weight: 800;
+  color: #17202F;
+  margin-top: 2px;
+}
+
+.a4-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  border-bottom: 1.5px solid #DAD0BC;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+.a4-eyebrow {
+  font-family: ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #0C2C7C;
+}
+.a4-title {
+  font-size: 21px;
+  font-weight: 800;
+  color: #17202F;
+  margin-top: 3px;
+}
+.a4-date {
+  font-size: 12.5px;
+  color: #625F58;
+}
+
+.a4-client-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 18px;
+  background: #F1E9DA;
+  border: 1px solid #DAD0BC;
+  border-radius: 7px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+}
+.a4-client-grid span {
+  color: #625F58;
+}
+
+.a4-hero-img {
+  border: 1.5px solid #DAD0BC;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  background: #0d1421;
+  max-height: 290px;
+}
+.a4-hero-img img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+.a4-mat-box {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.a4-mat-box > div {
+  background: #fff;
+  border: 1px solid #DAD0BC;
+  border-left: 3.5px solid #0C2C7C;
+  border-radius: 6px;
+  padding: 9px 11px;
+}
+.a4-mat-box small {
+  display: block;
+  font-family: ui-monospace, monospace;
+  font-size: 9.5px;
+  color: #625F58;
+  margin-bottom: 3px;
+}
+.a4-mat-box strong {
+  font-size: 12.5px;
+  color: #17202F;
+}
+
+.a4-sec-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #17202F;
+  margin: 14px 0 8px;
+}
+
+.a4-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-bottom: 16px;
+  background: #fff;
+}
+.a4-table th,
+.a4-table td {
+  border: 1px solid #DAD0BC;
+  padding: 7px 10px;
+  text-align: left;
+}
+.a4-table th {
+  background: #F1E9DA;
+  font-weight: 700;
+  color: #17202F;
+}
+
+.a4-drawings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.a4-drawing-box {
+  border: 1.5px solid #17202F;
+  border-radius: 6px;
+  padding: 8px;
+  background: #fff;
+}
+.a4-drawing-label {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #0C2C7C;
+  margin-bottom: 6px;
+}
+
+/* Joylan Pricing Ticket inside A4 Offer */
+.a4-price-ticket {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  background: #FFF9E6;
+  border: 1.5px solid #F9C33E;
+  border-left: 5px solid #0C2C7C;
+  border-radius: 8px;
+  padding: 14px 18px;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.a4-pt-left small {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #0C2C7C;
+}
+.a4-pt-price {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0C2C7C;
+  margin: 4px 0;
+}
+.a4-pt-note {
+  font-size: 11.5px;
+  color: #625F58;
+}
+.a4-pt-right {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  border-left: 1.5px dashed #DAD0BC;
+  padding-left: 16px;
+}
+
+.a4-notes-box {
+  background: #FFF2CC;
+  border-left: 4px solid #F9C33E;
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+
+.a4-signatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid #DAD0BC;
+  font-size: 12.5px;
+}
+.sig-line {
+  margin-top: 22px;
+  color: #625F58;
+}
+
+/* "DUB YOKI OQ?" BEFORE / AFTER SLIDER MODAL */
+.cmp-controls-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: end;
+}
+.joylan-cmp {
+  --x: 50%;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.5;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-strong);
+  background: #0d1421;
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: pan-y;
+}
+.joylan-cmp img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.joylan-cmp .jcmp-left {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--x)) 0 0);
+  z-index: 2;
+}
+.jcmp-badge {
+  position: absolute;
+  bottom: 14px;
+  z-index: 4;
+  background: rgba(9, 31, 92, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-family: ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.jcmp-badge.left { left: 14px; }
+.jcmp-badge.right { right: 14px; }
+.jcmp-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  width: 3px;
+  transform: translateX(-50%);
+  background: #F9C33E;
+  z-index: 5;
+  pointer-events: none;
+}
+.jcmp-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #F9C33E;
+  color: #17202F;
+  border: 2px solid #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* CLIENT PRESENTATION FLOATING BAR */
+.client-present-bar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 25;
+  background: rgba(14, 22, 36, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid var(--amber);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+.cp-eyebrow {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+}
+.cp-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+}
+.cp-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.cp-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cp-mat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--text-main);
+  padding: 6px 10px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cp-mat-pill:hover {
+  border-color: var(--amber);
+}
+.cp-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.cp-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cp-price-box {
+  background: var(--green-soft);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  padding: 5px 12px;
+  border-radius: 8px;
+  text-align: right;
+}
+.cp-price-box small {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--green);
+}
+.cp-price-box strong {
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+}
+.workspace.client-present-mode .viewport-hud-bottom,
+.workspace.client-present-mode .command-card,
+.workspace.client-present-mode .kpi-grid {
+  display: none !important;
+}
+
+@media (max-width: 1040px) {
+  .zamer-layout,
+  .tz-layout,
+  .a4-drawings-grid,
+  .a4-price-ticket {
+    grid-template-columns: 1fr;
+  }
+  .a4-mat-box,
+  .joylan-stamp {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -1802,6 +2318,16 @@ html, body {
           <span class="nav-icon">❖</span>
           <span class="nav-label">3D konstruktor</span>
           <span class="nav-badge">CAD</span>
+        </button>
+        <button class="nav-item" data-view="zamer">
+          <span class="nav-icon">📐</span>
+          <span class="nav-label">Zamer va 2D Chizma</span>
+          <span class="nav-badge">2D</span>
+        </button>
+        <button class="nav-item" data-view="tz">
+          <span class="nav-icon">📄</span>
+          <span class="nav-label">Texnik topshiriq (TZ)</span>
+          <span class="nav-badge nav-badge-green">PDF</span>
         </button>
         <button class="nav-item" data-view="projects">
           <span class="nav-icon">❐</span>
@@ -1864,6 +2390,7 @@ html, body {
             <button class="btn btn-ghost small" id="btnQuickPreset" title="Avtomatik tayyor oshxona yig'ish">⚡ Tayyor</button>
           </div>
           <div class="btn-group">
+            <button class="btn btn-ghost small" id="btnClientPresent" title="Mijozga ko'rsatish rejimi (tannarx va foyda yashiriladi)">👁 Taqdimot</button>
             <button class="btn btn-ghost small" id="btnShare" title="Havola orqali ulashish">🔗</button>
             <button class="btn btn-ghost small" id="btnExportBazis" title="BAZIS-Mebelshchik .js skripti">BAZIS .js</button>
           </div>
@@ -1903,7 +2430,7 @@ html, body {
               type="search"
               id="catalogSearch"
               class="search-input"
-              placeholder="Qidirish: PB-450, GOLA, K-600, TB..."
+              placeholder="Qidirish: XOLOD, PB-450, GOLA, K-600..."
             />
 
             <div class="pill-row" id="wallTargetTabs">
@@ -1917,6 +2444,7 @@ html, body {
               <button class="pill" data-level="penal">Penallar (12)</button>
               <button class="pill" data-level="upper">Tepa (12)</button>
               <button class="pill" data-level="mezzanine">Antresol</button>
+              <button class="pill" data-level="texnika">Texnika (6)</button>
             </div>
 
             <div class="pill-row sub-pills" id="catFilterTabs">
@@ -2163,6 +2691,25 @@ html, body {
                   <button class="btn btn-dark small" id="btnToggleFacades" title="Fasadlarni yashirish (H)">👁 Fasadlarni yashirish</button>
                 </div>
               </div>
+
+              <!-- MIJOZGA TAQDIMOT FLOATING BAR (Hidden unless Presentation Mode is active) -->
+              <div class="client-present-bar" id="clientPresentBar" style="display:none;">
+                <div class="cp-left">
+                  <div class="cp-eyebrow">MIJOZ UCHUN 3D TAQDIMOT</div>
+                  <div class="cp-title" id="cpTitle">Mening oshxonam</div>
+                  <div class="cp-meta" id="cpMeta">3600 × 2400 mm</div>
+                </div>
+                <div class="cp-swatches" id="cpSwatches"></div>
+                <div class="cp-right">
+                  <div class="cp-price-box">
+                    <small>BUYURTMA NARXI</small>
+                    <strong id="cpSellPrice">0 so‘m</strong>
+                  </div>
+                  <button class="btn btn-ghost small" id="btnCpCompare">⚖ 2 xil fasad</button>
+                  <button class="btn btn-amber small" id="btnCpOfferPdf">📄 Taklif PDF</button>
+                  <button class="btn btn-danger small" id="btnExitClientPresent">✕ Yopish</button>
+                </div>
+              </div>
             </div>
 
             <!-- VIEWPORT TOOLBAR -->
@@ -2171,6 +2718,7 @@ html, body {
                 <button class="btn btn-ghost small" id="btnOpenSelected" disabled>◫ Tanlanganni ochish / yopish</button>
                 <button class="btn btn-ghost small" id="btnOpenAll">◫ Barchasini ochish / yopish</button>
                 <button class="btn btn-ghost small" id="btnAutoRotate">⟳ 3D aylantirish</button>
+                <button class="btn btn-amber small" id="btnCompareFacades" title="Bitta oshxona, ikki xil fasad: Dub yoki Oq?">⚖ Dub yoki Oq? (Solishtirish)</button>
                 <label class="inline-select">
                   <span>Kontur</span>
                   <select id="selectOutline">
@@ -2600,8 +3148,210 @@ html, body {
           </div>
         </div>
       </section>
+
+      <!-- VIEW 6: ZAMER VA 2D CHIZMA (JOYLAN BLUEPRINT & KOMMUNIKATSIYA) -->
+      <section class="page-view view-panel" id="view-zamer">
+        <div class="page-head">
+          <div>
+            <div class="pane-eyebrow">XONA VA KOMMUNIKATSIYA · 2D CHIZMA</div>
+            <h1>Zamer va Devor Razvyortkasi</h1>
+            <p class="pane-desc">Devor, eshik, deraza, suv, gaz va rozetkalarni millimetrda belgilang — chizmada va texnik topshiriqda qoladi.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-ghost" id="btnAutoSyncComms">🎯 Suv va Gazni 3D Moyka/Plitadan olish</button>
+            <button class="btn btn-amber" id="btnGoTzFromZamer">📄 Texnik topshiriq (TZ) ↗</button>
+          </div>
+        </div>
+
+        <div id="zamerAlerts" class="zamer-alerts"></div>
+
+        <div class="zamer-layout">
+          <div class="panel-card">
+            <h3>Kommunikatsiya va xona nuqtalari (mm)</h3>
+            <div class="field-grid-2">
+              <label class="field">
+                <span>Suv / Kanalizatsiya X (chapdan)</span>
+                <input type="number" id="zamWaterX" value="900" step="10" />
+              </label>
+              <label class="field">
+                <span>Suv balandligi H (poldan)</span>
+                <input type="number" id="zamWaterY" value="550" step="10" />
+              </label>
+              <label class="field">
+                <span>Gaz trubasi / Plita X (chapdan)</span>
+                <input type="number" id="zamGasX" value="2100" step="10" />
+              </label>
+              <label class="field">
+                <span>Gaz balandligi H (poldan)</span>
+                <input type="number" id="zamGasY" value="750" step="10" />
+              </label>
+              <label class="field">
+                <span>Dudburon (Vent) X (chapdan)</span>
+                <input type="number" id="zamVentX" value="2100" step="10" />
+              </label>
+              <label class="field">
+                <span>Dudburon balandligi H</span>
+                <input type="number" id="zamVentY" value="2350" step="10" />
+              </label>
+              <label class="field">
+                <span>Rozetkalar 220V X (vergul bilan)</span>
+                <input type="text" id="zamSocketsX" value="1100, 1950, 2750" />
+              </label>
+              <label class="field">
+                <span>Rozetka balandligi H</span>
+                <input type="number" id="zamSocketH" value="1100" step="10" />
+              </label>
+              <label class="field">
+                <span>Eshik eni (mm)</span>
+                <input type="number" id="zamDoorWidth" value="800" step="50" />
+              </label>
+              <label class="field">
+                <span>Deraza devori</span>
+                <select id="zamWindowWall">
+                  <option value="left">Chap devor</option>
+                  <option value="right">O‘ng devor</option>
+                  <option value="none">Deraza yo‘q</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Deraza eni (mm)</span>
+                <input type="number" id="zamWindowWidth" value="1400" step="50" />
+              </label>
+              <label class="field">
+                <span>Deraza masofasi (burchakdan)</span>
+                <input type="number" id="zamWindowPos" value="600" step="50" />
+              </label>
+            </div>
+            <label class="field" style="margin-top:8px;">
+              <span>Usta uchun zamer izohi (devor qiyaligi, plitka, truba...)</span>
+              <input type="text" id="zamNotes" value="Devor burchagi 90°, plitka fartuk qilingan." />
+            </label>
+          </div>
+
+          <div class="zamer-drawings-col">
+            <div class="panel-card">
+              <div class="panel-card-head">
+                <h3>01 · Xona Zamer Rejasi (Tepadan ko‘rinish)</h3>
+                <span class="badge-live">BLUEPRINT 2D</span>
+              </div>
+              <div id="zamerTopPlanWrap" class="blueprint-box"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-card-head">
+                <h3>02 · Old Devor Razvyortkasi va Kommunikatsiya</h3>
+                <span class="badge-rule">FASAD CHIZMASI</span>
+              </div>
+              <div id="zamerElevWrap" class="blueprint-box"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 7: TEXNIK TOPSHIRIQ (TZ) VA TAKLIF PDF -->
+      <section class="page-view view-panel" id="view-tz">
+        <div class="page-head">
+          <div>
+            <div class="pane-eyebrow">KORXONA VA MIJOZ HUJJATLARI · A4 PASPORT</div>
+            <h1>Texnik Topshiriq (TZ) va Tijorat Taklifi</h1>
+            <p class="pane-desc">Ustaga og‘zaki tushuntirish shart emas — reja, devor chizmasi, har bir modul va mijoz uchun rasmiy taklif varaqasi.</p>
+          </div>
+          <div class="head-actions">
+            <div class="btn-group" id="tzDocModeTabs">
+              <button class="btn btn-amber small" data-tzmode="offer">📄 Mijozga Taklif PDF</button>
+              <button class="btn btn-ghost small" data-tzmode="tz">📐 Korxona uchun TZ</button>
+            </div>
+            <button class="btn btn-amber" id="btnPrintTzDoc">🖨 Chop etish / PDF saqlash</button>
+          </div>
+        </div>
+
+        <div class="tz-layout">
+          <div class="panel-card tz-form-col">
+            <h3>Buyurtma va shartnoma rekvizitlari</h3>
+            <label class="field">
+              <span>Mijoz ismi va familiyasi</span>
+              <input type="text" id="tzClientName" value="Azizbek Karimov" />
+            </label>
+            <label class="field">
+              <span>Mijoz telefoni</span>
+              <input type="text" id="tzClientPhone" value="+998 90 123 45 67" />
+            </label>
+            <label class="field">
+              <span>O‘rnatish manzili</span>
+              <input type="text" id="tzClientAddress" value="Toshkent sh., Yunusobod tumani" />
+            </label>
+            <div class="field-grid-2">
+              <label class="field">
+                <span>Ustaxona / Brend nomi</span>
+                <input type="text" id="tzCompanyName" value="MEBEL STUDIO · YUSUF" />
+              </label>
+              <label class="field">
+                <span>Ustaxona telefoni</span>
+                <input type="text" id="tzCompanyPhone" value="+998 99 888 77 66" />
+              </label>
+            </div>
+            <div class="field-grid-3">
+              <label class="field">
+                <span>Muddati (kun)</span>
+                <input type="number" id="tzDeliveryDays" value="12" min="1" max="90" />
+              </label>
+              <label class="field">
+                <span>Avans (%)</span>
+                <input type="number" id="tzPrepayPct" value="50" min="0" max="100" />
+              </label>
+              <label class="field">
+                <span>Kafolat (oy)</span>
+                <input type="number" id="tzWarrantyMonths" value="24" min="1" max="120" />
+              </label>
+            </div>
+            <button class="btn btn-ghost full small" id="btnRefreshTzSnap" style="margin-top:10px;">📸 3D rasmni yangilash</button>
+          </div>
+
+          <div class="tz-preview-col">
+            <div id="tzPaperPreview"></div>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
+
+  <!-- MODAL: "DUB YOKI OQ?" — 2 XIL FASADNI SOLISHTIRISH SLAYDERI -->
+  <dialog class="modal modal-xl" id="compareModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3>«Dub yoki oq? Ko‘rsating.» — 2 xil fasadni solishtirish</h3>
+          <span class="muted-note">Bitta loyiha, ikki xil fasad. O‘rtadagi sariq slayderni chap-o‘ngga surib mijozga ko‘rsating.</span>
+        </div>
+        <button class="btn-close" data-close="compareModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="cmp-controls-bar">
+          <label class="field">
+            <span>Chap tomon (1-fasad)</span>
+            <select id="cmpMatLeft"></select>
+          </label>
+          <button class="btn btn-amber small" id="btnRunCompareRender">🔄 Solishtirishni yangilash</button>
+          <label class="field">
+            <span>O‘ng tomon (2-fasad)</span>
+            <select id="cmpMatRight"></select>
+          </label>
+        </div>
+
+        <div class="joylan-cmp" id="joylanCmpSlider" style="--x: 50%;" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img id="cmpImgRight" alt="2-fasad ko'rinishi" />
+          <div class="jcmp-left">
+            <img id="cmpImgLeft" alt="1-fasad ko'rinishi" />
+          </div>
+          <span class="jcmp-badge left" id="cmpLabelLeft">Dub Votan</span>
+          <span class="jcmp-badge right" id="cmpLabelRight">Oq Akril</span>
+          <div class="jcmp-bar">
+            <div class="jcmp-knob">⟨ ⟩</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <!-- MODAL: LOYIHALARIM -->
   <dialog class="modal" id="projectsModal">
@@ -2795,9 +3545,34 @@ const MODULE_CATALOG = [
     fr3dPath: 'oshxona bloklari\\mdm modul\\paski blok\\PBC-1250-1E-R.fr3d',
   },
   {
-    id: 'tall-fridge-600', code: 'XOLOD-600', name: 'Muzlatgich bloki 600', level: 'base', category: 'standard', mode: 'kitchen',
+    id: 'tall-fridge-600', code: 'XOLOD-600', name: 'Muzlatgich bloki 600', level: 'base', category: 'texnika', mode: 'kitchen',
     width: 600, height: 2150, depth: 600, doors: 2, drawers: 0, shelves: 1, hasCountertop: false, hasPlinth: true, appliance: 'fridge', handle: 'bar', icon: 'fridge',
     fr3dPath: 'oshxona bloklari\\texnika\\texnika\\xolodilnik 60.fr3d',
+  },
+  {
+    id: 'xolod-60x200', code: 'XOLOD-60x200', name: 'Xolodilnik 60×200', level: 'base', category: 'texnika', mode: 'kitchen',
+    width: 600, height: 2000, depth: 600, doors: 2, drawers: 0, shelves: 0, hasCountertop: false, hasPlinth: false, appliance: 'fridge', handle: 'bar', icon: 'fridge',
+    fr3dPath: 'oshxona bloklari\\texnika\\fridge\\Xolodilnik 60x200.fr3d',
+  },
+  {
+    id: 'xolod-100x200', code: 'XOLOD-1000', name: 'Xolodilnik 100×200 (SBS)', level: 'base', category: 'texnika', mode: 'kitchen',
+    width: 1000, height: 2000, depth: 650, doors: 2, drawers: 0, shelves: 0, hasCountertop: false, hasPlinth: false, appliance: 'fridge', fridgeStyle: 'side-by-side', handle: 'bar', icon: 'fridge_sbs',
+    fr3dPath: 'oshxona bloklari\\texnika\\fridge\\Xolodilnik 100x200.fr3d',
+  },
+  {
+    id: 'xolod-texnika', code: 'XOLOD-TEX', name: 'Xolodilnik (Texnika)', level: 'base', category: 'texnika', mode: 'kitchen',
+    width: 600, height: 1850, depth: 600, doors: 2, drawers: 0, shelves: 0, hasCountertop: false, hasPlinth: false, appliance: 'fridge', handle: 'bar', icon: 'fridge',
+    fr3dPath: 'oshxona bloklari\\texnika\\texnika\\xolodilnik.fr3d',
+  },
+  {
+    id: 'stiralka-600', code: 'STIRALKA-600', name: 'Kir yuvish mashinasi 600', level: 'base', category: 'texnika', mode: 'kitchen',
+    width: 600, height: 850, depth: 600, doors: 0, drawers: 0, shelves: 0, hasCountertop: false, hasPlinth: false, appliance: 'washing_machine', handle: 'gola', icon: 'washing_machine',
+    fr3dPath: 'oshxona bloklari\\texnika\\texnika\\stiralka 60.fr3d',
+  },
+  {
+    id: 'kir-yuvish-mashinasi', code: 'KIR-YUVISH', name: 'Kir yuvish mashinasi (Stolesh.)', level: 'base', category: 'texnika', mode: 'kitchen',
+    width: 600, height: 850, depth: 580, doors: 0, drawers: 0, shelves: 0, hasCountertop: true, hasPlinth: false, appliance: 'washing_machine', handle: 'gola', icon: 'washing_machine',
+    fr3dPath: 'oshxona bloklari\\texnika\\washing machine\\Kir yuvish mashinasi.fr3d',
   },
 
   // ================= PASTKI GOLA MODULLAR (10 ta MDM GOLA) =================
@@ -3036,6 +3811,10 @@ function getModuleIconSvg(icon) {
       return `<svg viewBox="0 0 60 50" width="46" height="38"><rect x="12" y="7" width="36" height="38" rx="2" fill="#1e293b" stroke="${stroke}" stroke-width="1.6"/><rect x="17" y="15" width="26" height="19" rx="2" fill="#0b111c" stroke="${accent}" stroke-width="1.4"/><line x1="22" y1="11" x2="38" y2="11" stroke="${stroke}" stroke-width="2"/></svg>`;
     case 'fridge':
       return `<svg viewBox="0 0 60 50" width="46" height="38"><rect x="18" y="3" width="24" height="44" rx="2" fill="#1e293b" stroke="${stroke}" stroke-width="1.6"/><line x1="18" y1="28" x2="42" y2="28" stroke="${stroke}"/><line x1="22" y1="12" x2="22" y2="22" stroke="${accent}" stroke-width="2"/><line x1="22" y1="33" x2="22" y2="41" stroke="${accent}" stroke-width="2"/></svg>`;
+    case 'fridge_sbs':
+      return `<svg viewBox="0 0 60 50" width="46" height="38"><rect x="10" y="3" width="40" height="44" rx="2" fill="#1e293b" stroke="${stroke}" stroke-width="1.6"/><line x1="30" y1="3" x2="30" y2="47" stroke="${stroke}" stroke-width="1.4"/><line x1="26" y1="14" x2="26" y2="30" stroke="${accent}" stroke-width="2" stroke-linecap="round"/><line x1="34" y1="14" x2="34" y2="30" stroke="${accent}" stroke-width="2" stroke-linecap="round"/><rect x="15" y="16" width="7" height="11" rx="1" fill="#0b111c" stroke="#38bdf8" stroke-width="1"/></svg>`;
+    case 'washing_machine':
+      return `<svg viewBox="0 0 60 50" width="46" height="38"><rect x="13" y="5" width="34" height="40" rx="2" fill="#1e293b" stroke="${stroke}" stroke-width="1.6"/><line x1="13" y1="14" x2="47" y2="14" stroke="${stroke}" stroke-width="1.2"/><rect x="16" y="8" width="9" height="4" rx="1" fill="#334155"/><circle cx="30" cy="9.5" r="2.2" fill="${accent}"/><rect x="37" y="8" width="7" height="3.5" rx="0.8" fill="#0b111c" stroke="#38bdf8" stroke-width="0.9"/><circle cx="30" cy="29" r="10.5" fill="#0b111c" stroke="${stroke}" stroke-width="1.8"/><circle cx="30" cy="29" r="7" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.6"/></svg>`;
     case 'tall_oven':
       return `<svg viewBox="0 0 60 50" width="46" height="38"><rect x="17" y="3" width="26" height="44" rx="2" fill="#1e293b" stroke="${stroke}" stroke-width="1.6"/><rect x="20" y="18" width="20" height="13" rx="1.5" fill="#0b111c" stroke="${accent}" stroke-width="1.4"/><line x1="17" y1="15" x2="43" y2="15" stroke="${stroke}"/><line x1="17" y1="34" x2="43" y2="34" stroke="${stroke}"/></svg>`;
     case 'tall_oven_micro':
@@ -3242,6 +4021,8 @@ function computeCutList(state) {
   }
 
   state.modules.forEach((mod, idx) => {
+    if (mod.appliance === 'fridge' && !mod.hasPlinth) return;
+    if (mod.appliance === 'washing_machine') return;
     const label = `${idx + 1}. ${mod.name} (${mod.width}mm)`;
     const W = mod.width;
     const H = mod.height;
@@ -4323,6 +5104,600 @@ function renderStickersHtml(cutList, projectName) {
 }
 
 
+// ===== js\joylan_tools.js =====
+// ============================================================================
+// JOYLAN PRO TOOLS FOR MEBEL STUDIO
+// 1. 2D Zamer, Kommunikatsiya (Suv, Gaz, Rozetka, Eshik, Deraza) & Devor Razvyortkasi
+// 2. Texnik Topshiriq (TZ) & Mijozga Tijorat Taklifi (A4 Printable PDF Documents)
+// 3. "Dub yoki Oq?" — 3D Fasad Taqqoslash Slayderi (Before / After Render Compare)
+// 4. Mijozga Taqdimot Rejimi (Presentation Mode without exposing internal profit/cost)
+// ============================================================================
+function defaultZamerState() {
+  return {
+    shape: 'rect', // rect | l-shape | u-shape
+    waterX: 900,
+    waterY: 550,
+    gasX: 2100,
+    gasY: 750,
+    ventX: 2100,
+    ventY: 2350,
+    socketsX: '1100, 1950, 2750',
+    socketHeight: 1100,
+    doorWall: 'right',
+    doorPos: 900,
+    doorWidth: 800,
+    windowWall: 'left',
+    windowPos: 600,
+    windowWidth: 1400,
+    windowSill: 850,
+    notes: 'Devor burchagi 90°, plitka fartuk qilingan, suv va kanalizatsiya 50mm truba.',
+    clientName: 'Azizbek Karimov',
+    clientPhone: '+998 90 123 45 67',
+    clientAddress: 'Toshkent sh., Yunusobod tumani',
+    companyName: 'MEBEL STUDIO · YUSUF',
+    companyPhone: '+998 99 888 77 66',
+    deliveryDays: 12,
+    prepayPct: 50,
+    warrantyMonths: 24,
+  };
+}
+function ensureZamerState(state) {
+  if (!state.zamer) {
+    state.zamer = defaultZamerState();
+  } else {
+    state.zamer = { ...defaultZamerState(), ...state.zamer };
+  }
+  return state.zamer;
+}
+
+// Automatically detect sink & stove positions from 3D modules
+function syncCommsFromModules(state) {
+  const z = ensureZamerState(state);
+  const backMods = state.modules.filter((m) => (m.wall || 'back') === 'back' && (m.level === 'base' || m.level === 'penal'));
+  const sinkMod = backMods.find((m) => m.appliance === 'sink' || m.code.toLowerCase().includes('m') || m.name.toLowerCase().includes('moyka'));
+  const hobMod = backMods.find((m) => m.appliance === 'hob' || m.appliance === 'oven' || m.name.toLowerCase().includes('plita') || m.name.toLowerCase().includes('duxovka'));
+
+  if (sinkMod) {
+    z.waterX = Math.round(sinkMod.x + sinkMod.width / 2);
+  }
+  if (hobMod) {
+    z.gasX = Math.round(hobMod.x + hobMod.width / 2);
+    z.ventX = Math.round(hobMod.x + hobMod.width / 2);
+  }
+  return {
+    sinkFound: Boolean(sinkMod),
+    hobFound: Boolean(hobMod),
+    waterX: z.waterX,
+    gasX: z.gasX,
+  };
+}
+
+// Check alignment between 3D sink/hob modules and Zamer water/gas pipes
+function inspectZamerDiagnostics(state) {
+  const z = ensureZamerState(state);
+  const backMods = state.modules.filter((m) => (m.wall || 'back') === 'back' && (m.level === 'base' || m.level === 'penal'));
+  const sinkMod = backMods.find((m) => m.appliance === 'sink' || m.name.toLowerCase().includes('moyka'));
+  const hobMod = backMods.find((m) => m.appliance === 'hob' || m.appliance === 'oven' || m.name.toLowerCase().includes('plita') || m.name.toLowerCase().includes('duxovka'));
+
+  const warnings = [];
+  if (sinkMod) {
+    const sinkCenter = sinkMod.x + sinkMod.width / 2;
+    const diff = Math.abs(sinkCenter - z.waterX);
+    if (diff > sinkMod.width / 2) {
+      warnings.push(`⚠ Moyka moduli (${Math.round(sinkCenter)} mm) suv nuqtasidan (${z.waterX} mm) ${Math.round(diff)} mm uzoqda.`);
+    }
+  }
+  if (hobMod) {
+    const hobCenter = hobMod.x + hobMod.width / 2;
+    const diff = Math.abs(hobCenter - z.gasX);
+    if (diff > hobMod.width / 2 + 150) {
+      warnings.push(`⚠ Plita/Duxovka (${Math.round(hobCenter)} mm) gaz nuqtasidan (${z.gasX} mm) ${Math.round(diff)} mm uzoqda.`);
+    }
+  }
+
+  const totalBackW = backMods.reduce((acc, m) => Math.max(acc, m.x + m.width), 0);
+  if (totalBackW > state.room.width) {
+    warnings.push(`⚠ Modullar umumiy eni (${totalBackW} mm) xona enidan (${state.room.width} mm) ${totalBackW - state.room.width} mm katta!`);
+  }
+
+  return warnings;
+}
+
+// ============================================================================
+// 1A. 2D TOP PLAN BLUEPRINT SVG (Joylan Blueprint Style)
+// ============================================================================
+function renderTopPlanBlueprintSvg(state, lightTheme = false) {
+  const z = ensureZamerState(state);
+  const W = Math.max(1800, Number(state.room.width) || 3600);
+  const D = Math.max(1400, Number(state.room.depth) || 2400);
+  const pad = 340;
+  const vbW = W + pad * 2;
+  const vbH = D + pad * 2;
+
+  const bg = lightTheme ? '#FBF7EE' : '#0C2C7C';
+  const gridMajor = lightTheme ? 'rgba(12,44,124,0.14)' : 'rgba(255,255,255,0.14)';
+  const gridMinor = lightTheme ? 'rgba(12,44,124,0.06)' : 'rgba(255,255,255,0.06)';
+  const wallStroke = lightTheme ? '#17202F' : '#FFFFFF';
+  const modFill = lightTheme ? 'rgba(12,44,124,0.12)' : 'rgba(255,255,255,0.16)';
+  const modStroke = lightTheme ? '#0C2C7C' : '#FFFFFF';
+  const textMain = lightTheme ? '#17202F' : '#FFFFFF';
+  const tape = '#F9C33E';
+
+  // Grid lines
+  const gridLines = [];
+  for (let gx = 0; gx <= vbW; gx += 250) {
+    const major = gx % 1000 === 0;
+    gridLines.push(`<line x1="${gx}" y1="0" x2="${gx}" y2="${vbH}" stroke="${major ? gridMajor : gridMinor}" stroke-width="${major ? 3 : 1.5}" />`);
+  }
+  for (let gy = 0; gy <= vbH; gy += 250) {
+    const major = gy % 1000 === 0;
+    gridLines.push(`<line x1="0" y1="${gy}" x2="${vbW}" y2="${gy}" stroke="${major ? gridMajor : gridMinor}" stroke-width="${major ? 3 : 1.5}" />`);
+  }
+
+  // Floor modules
+  const floorMods = state.modules.filter((m) => m.level === 'base' || m.level === 'penal');
+  const modsSvg = floorMods
+    .map((m) => {
+      const isLeft = m.wall === 'left';
+      const rx = isLeft ? pad : pad + m.x;
+      const ry = isLeft ? pad + m.z : pad;
+      const rw = isLeft ? m.depth : m.width;
+      const rh = isLeft ? m.width : m.depth;
+      const cx = rx + rw / 2;
+      const cy = ry + rh / 2;
+
+      let extra = '';
+      if (m.appliance === 'sink' || m.name.toLowerCase().includes('moyka')) {
+        extra = `<rect x="${cx - 140}" y="${cy - 110}" width="280" height="220" rx="28" fill="none" stroke="${tape}" stroke-width="8"/><circle cx="${cx}" cy="${cy}" r="22" fill="${tape}"/>`;
+      } else if (m.appliance === 'hob' || m.appliance === 'oven' || m.name.toLowerCase().includes('plita')) {
+        extra = `
+          <circle cx="${cx - 90}" cy="${cy - 75}" r="42" fill="none" stroke="${tape}" stroke-width="7"/>
+          <circle cx="${cx + 90}" cy="${cy - 75}" r="42" fill="none" stroke="${tape}" stroke-width="7"/>
+          <circle cx="${cx - 90}" cy="${cy + 75}" r="42" fill="none" stroke="${tape}" stroke-width="7"/>
+          <circle cx="${cx + 90}" cy="${cy + 75}" r="42" fill="none" stroke="${tape}" stroke-width="7"/>
+        `;
+      }
+
+      return `
+        <g>
+          <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${modFill}" stroke="${modStroke}" stroke-width="8" />
+          ${extra}
+          <text x="${cx}" y="${cy - 12}" text-anchor="middle" fill="${textMain}" font-family="ui-monospace, monospace" font-size="68" font-weight="700">${m.code}</text>
+          <text x="${cx}" y="${cy + 68}" text-anchor="middle" fill="${textMain}" opacity="0.82" font-family="ui-monospace, monospace" font-size="54">${m.width}×${m.depth}</text>
+        </g>
+      `;
+    })
+    .join('');
+
+  // Window on selected wall
+  let winSvg = '';
+  const winW = Math.min(z.windowWidth || 1400, D - 200);
+  const winP = Math.max(100, Math.min(D - winW - 100, z.windowPos || 500));
+  if (z.windowWall === 'left') {
+    winSvg = `<line x1="${pad}" y1="${pad + winP}" x2="${pad}" y2="${pad + winP + winW}" stroke="${tape}" stroke-width="34" />
+              <text x="${pad - 50}" y="${pad + winP + winW / 2}" text-anchor="middle" fill="${tape}" font-family="ui-monospace, monospace" font-size="62" font-weight="700" transform="rotate(-90 ${pad - 50} ${pad + winP + winW / 2})">DERAZA ${winW}</text>`;
+  } else if (z.windowWall === 'right') {
+    winSvg = `<line x1="${pad + W}" y1="${pad + winP}" x2="${pad + W}" y2="${pad + winP + winW}" stroke="${tape}" stroke-width="34" />`;
+  }
+
+  // Door with swing arc on bottom or right wall
+  const doorW = Math.min(z.doorWidth || 800, 1100);
+  const doorX = pad + W - doorW - 220;
+  const doorY = pad + D;
+  const doorSvg = `
+    <line x1="${doorX}" y1="${doorY}" x2="${doorX + doorW}" y2="${doorY}" stroke="${bg}" stroke-width="36" />
+    <path d="M ${doorX} ${doorY} L ${doorX} ${doorY - doorW} A ${doorW} ${doorW} 0 0 1 ${doorX + doorW} ${doorY}" fill="none" stroke="${tape}" stroke-width="10" stroke-dasharray="28 18" />
+    <line x1="${doorX}" y1="${doorY}" x2="${doorX}" y2="${doorY - doorW}" stroke="${wallStroke}" stroke-width="14" />
+    <text x="${doorX + doorW / 2}" y="${doorY + 95}" text-anchor="middle" fill="${textMain}" font-family="ui-monospace, monospace" font-size="60" font-weight="700">ESHIK ${doorW}</text>
+  `;
+
+  // Water & Gas pill badges
+  const wx = pad + Math.min(W - 120, Math.max(120, Number(z.waterX) || 900));
+  const gx = pad + Math.min(W - 120, Math.max(120, Number(z.gasX) || 2100));
+
+  const areaM2 = ((W * D) / 1e6).toFixed(2);
+
+  return `
+    <svg viewBox="0 0 ${vbW} ${vbH}" xmlns="http://www.w3.org/2000/svg" class="joylan-bp-svg">
+      <rect width="${vbW}" height="${vbH}" fill="${bg}" />
+      ${gridLines.join('')}
+
+      <!-- Top Dimension Line -->
+      <line x1="${pad}" y1="${pad - 130}" x2="${pad + W}" y2="${pad - 130}" stroke="${wallStroke}" stroke-width="7" />
+      <line x1="${pad}" y1="${pad - 180}" x2="${pad}" y2="${pad - 80}" stroke="${wallStroke}" stroke-width="7" />
+      <line x1="${pad + W}" y1="${pad - 180}" x2="${pad + W}" y2="${pad - 80}" stroke="${wallStroke}" stroke-width="7" />
+      <rect x="${pad + W / 2 - 420}" y="${pad - 195}" width="840" height="120" rx="18" fill="${tape}" />
+      <text x="${pad + W / 2}" y="${pad - 112}" text-anchor="middle" fill="#17202F" font-family="ui-monospace, monospace" font-size="76" font-weight="800">${W} × ${D} mm</text>
+
+      <!-- Left Dimension Line -->
+      <line x1="${pad - 130}" y1="${pad}" x2="${pad - 130}" y2="${pad + D}" stroke="${wallStroke}" stroke-width="7" />
+      <line x1="${pad - 180}" y1="${pad}" x2="${pad - 80}" y2="${pad}" stroke="${wallStroke}" stroke-width="7" />
+      <line x1="${pad - 180}" y1="${pad + D}" x2="${pad - 80}" y2="${pad + D}" stroke="${wallStroke}" stroke-width="7" />
+      <text x="${pad - 165}" y="${pad + D / 2}" text-anchor="middle" fill="${textMain}" font-family="ui-monospace, monospace" font-size="72" font-weight="700" transform="rotate(-90 ${pad - 165} ${pad + D / 2})">${D} mm</text>
+
+      <!-- Room Outer Walls -->
+      <rect x="${pad}" y="${pad}" width="${W}" height="${D}" fill="rgba(255,255,255,0.03)" stroke="${wallStroke}" stroke-width="24" />
+
+      <!-- Window & Door -->
+      ${winSvg}
+      ${doorSvg}
+
+      <!-- Kitchen / Wardrobe Modules -->
+      ${modsSvg}
+
+      <!-- Suv & Gaz Pills (Joylan signature style) -->
+      <g transform="translate(${wx}, ${pad + 730})">
+        <line x1="0" y1="-730" x2="0" y2="-70" stroke="#38bdf8" stroke-width="8" stroke-dasharray="20 14" />
+        <circle cx="0" cy="-730" r="26" fill="#38bdf8" />
+        <rect x="-210" y="-70" width="420" height="125" rx="62" fill="#38bdf8" />
+        <text x="0" y="14" text-anchor="middle" fill="#0b111c" font-family="ui-monospace, monospace" font-size="68" font-weight="800">SUV ${z.waterX}</text>
+      </g>
+
+      <g transform="translate(${gx}, ${pad + 910})">
+        <line x1="0" y1="-910" x2="0" y2="-70" stroke="${tape}" stroke-width="8" stroke-dasharray="20 14" />
+        <circle cx="0" cy="-910" r="26" fill="${tape}" />
+        <rect x="-210" y="-70" width="420" height="125" rx="62" fill="${tape}" />
+        <text x="0" y="14" text-anchor="middle" fill="#17202F" font-family="ui-monospace, monospace" font-size="68" font-weight="800">GAZ ${z.gasX}</text>
+      </g>
+
+      <!-- Area Status Footer inside Plan -->
+      <text x="${pad + 80}" y="${pad + D - 80}" fill="${textMain}" opacity="0.85" font-family="ui-monospace, monospace" font-size="68" font-weight="700">Maydon: ${areaM2} m² · H=${state.room.height} mm · Devorlar yopiq ✓</text>
+    </svg>
+  `;
+}
+
+// ============================================================================
+// 1B. 2D WALL ELEVATION BLUEPRINT SVG (Old Devor Razvyortkasi)
+// ============================================================================
+function renderWallElevationSvg(state, lightTheme = false) {
+  const z = ensureZamerState(state);
+  const W = Math.max(1800, Number(state.room.width) || 3600);
+  const H = Math.max(2200, Number(state.room.height) || 3000);
+  const pad = 340;
+  const vbW = W + pad * 2;
+  const vbH = H + pad * 2;
+
+  const bg = lightTheme ? '#FBF7EE' : '#091F5C';
+  const gridMajor = lightTheme ? 'rgba(12,44,124,0.14)' : 'rgba(255,255,255,0.13)';
+  const gridMinor = lightTheme ? 'rgba(12,44,124,0.06)' : 'rgba(255,255,255,0.05)';
+  const wallStroke = lightTheme ? '#17202F' : '#FFFFFF';
+  const modFill = lightTheme ? 'rgba(12,44,124,0.10)' : 'rgba(255,255,255,0.13)';
+  const modStroke = lightTheme ? '#0C2C7C' : '#FFFFFF';
+  const textMain = lightTheme ? '#17202F' : '#FFFFFF';
+  const tape = '#F9C33E';
+
+  const gridLines = [];
+  for (let gx = 0; gx <= vbW; gx += 250) {
+    const major = gx % 1000 === 0;
+    gridLines.push(`<line x1="${gx}" y1="0" x2="${gx}" y2="${vbH}" stroke="${major ? gridMajor : gridMinor}" stroke-width="${major ? 3 : 1.5}" />`);
+  }
+  for (let gy = 0; gy <= vbH; gy += 250) {
+    const major = gy % 1000 === 0;
+    gridLines.push(`<line x1="0" y1="${gy}" x2="${vbW}" y2="${gy}" stroke="${major ? gridMajor : gridMinor}" stroke-width="${major ? 3 : 1.5}" />`);
+  }
+
+  // Convert bottom-up Y coordinate to SVG top-down Y
+  const toSvgY = (bottomMm, heightMm = 0) => pad + H - bottomMm - heightMm;
+
+  const backMods = state.modules.filter((m) => (m.wall || 'back') === 'back');
+
+  const modsSvg = backMods
+    .map((m) => {
+      const rx = pad + m.x;
+      const ry = toSvgY(m.y, m.height);
+      const rw = m.width;
+      const rh = m.height;
+      const cx = rx + rw / 2;
+      const cy = ry + rh / 2;
+
+      // Door split lines or drawer lines
+      let innerLines = '';
+      if (m.drawers && m.drawers > 0) {
+        for (let d = 1; d < m.drawers; d++) {
+          const ly = ry + (rh / m.drawers) * d;
+          innerLines += `<line x1="${rx + 18}" y1="${ly}" x2="${rx + rw - 18}" y2="${ly}" stroke="${modStroke}" stroke-width="5" opacity="0.75" />`;
+        }
+      } else if (m.doors && m.doors >= 2) {
+        const lx = rx + rw / 2;
+        innerLines += `<line x1="${lx}" y1="${ry + 18}" x2="${lx}" y2="${ry + rh - 18}" stroke="${modStroke}" stroke-width="5" opacity="0.75" />`;
+      }
+
+      return `
+        <g>
+          <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${modFill}" stroke="${modStroke}" stroke-width="8" />
+          ${innerLines}
+          <text x="${cx}" y="${cy - 18}" text-anchor="middle" fill="${textMain}" font-family="ui-monospace, monospace" font-size="66" font-weight="800">${m.code}</text>
+          <text x="${cx}" y="${cy + 64}" text-anchor="middle" fill="${tape}" font-family="ui-monospace, monospace" font-size="56" font-weight="700">${m.width}×${m.height}</text>
+        </g>
+      `;
+    })
+    .join('');
+
+  // Communication points on front elevation
+  const wx = pad + Math.min(W - 80, Math.max(80, Number(z.waterX) || 900));
+  const wy = toSvgY(Number(z.waterY) || 550);
+  const gx = pad + Math.min(W - 80, Math.max(80, Number(z.gasX) || 2100));
+  const gy = toSvgY(Number(z.gasY) || 750);
+  const vx = pad + Math.min(W - 80, Math.max(80, Number(z.ventX) || 2100));
+  const vy = toSvgY(Number(z.ventY) || 2350);
+
+  const socketXs = String(z.socketsX || '1100, 1950')
+    .split(',')
+    .map((s) => Number(s.trim()))
+    .filter((n) => !Number.isNaN(n) && n > 0 && n < W);
+  const sy = toSvgY(Number(z.socketHeight) || 1100);
+
+  const socketsSvg = socketXs
+    .map(
+      (sx) => `
+      <g transform="translate(${pad + sx}, ${sy})">
+        <rect x="-55" y="-45" width="110" height="90" rx="14" fill="#10b981" />
+        <text x="0" y="20" text-anchor="middle" fill="#0b111c" font-family="ui-monospace, monospace" font-size="50" font-weight="800">220V</text>
+      </g>
+    `
+    )
+    .join('');
+
+  const baseH = Number(state.room.baseHeight) || 850;
+  const fartukH = Number(state.room.backsplashHeight) || 600;
+  const yBaseTop = toSvgY(baseH);
+  const yUpperBot = toSvgY(baseH + fartukH);
+
+  return `
+    <svg viewBox="0 0 ${vbW} ${vbH}" xmlns="http://www.w3.org/2000/svg" class="joylan-bp-svg">
+      <rect width="${vbW}" height="${vbH}" fill="${bg}" />
+      ${gridLines.join('')}
+
+      <!-- Wall Frame -->
+      <rect x="${pad}" y="${pad}" width="${W}" height="${H}" fill="rgba(255,255,255,0.02)" stroke="${wallStroke}" stroke-width="20" />
+
+      <!-- Countertop & Backsplash Guide Lines -->
+      <line x1="${pad}" y1="${yBaseTop}" x2="${pad + W}" y2="${yBaseTop}" stroke="${tape}" stroke-width="6" stroke-dasharray="22 14" opacity="0.7" />
+      <line x1="${pad}" y1="${yUpperBot}" x2="${pad + W}" y2="${yUpperBot}" stroke="${tape}" stroke-width="6" stroke-dasharray="22 14" opacity="0.7" />
+
+      <!-- Modules -->
+      ${modsSvg}
+
+      <!-- Sockets 220V -->
+      ${socketsSvg}
+
+      <!-- Water Point -->
+      <g transform="translate(${wx}, ${wy})">
+        <circle cx="0" cy="0" r="56" fill="#38bdf8" stroke="#fff" stroke-width="8" />
+        <text x="0" y="20" text-anchor="middle" fill="#0b111c" font-family="ui-monospace, monospace" font-size="48" font-weight="800">SUV</text>
+      </g>
+
+      <!-- Gas Point -->
+      <g transform="translate(${gx}, ${gy})">
+        <circle cx="0" cy="0" r="56" fill="${tape}" stroke="#fff" stroke-width="8" />
+        <text x="0" y="20" text-anchor="middle" fill="#17202F" font-family="ui-monospace, monospace" font-size="48" font-weight="800">GAZ</text>
+      </g>
+
+      <!-- Vent / Hood Point -->
+      <g transform="translate(${vx}, ${vy})">
+        <rect x="-110" y="-45" width="220" height="90" rx="16" fill="#a855f7" stroke="#fff" stroke-width="6" />
+        <text x="0" y="18" text-anchor="middle" fill="#fff" font-family="ui-monospace, monospace" font-size="46" font-weight="800">VENT</text>
+      </g>
+
+      <!-- Right Architectural Height Dimension (Joylan 2700/3000 style) -->
+      <line x1="${pad + W + 120}" y1="${pad}" x2="${pad + W + 120}" y2="${pad + H}" stroke="${wallStroke}" stroke-width="7" />
+      <line x1="${pad + W + 80}" y1="${pad}" x2="${pad + W + 160}" y2="${pad}" stroke="${wallStroke}" stroke-width="7" />
+      <line x1="${pad + W + 80}" y1="${pad + H}" x2="${pad + W + 160}" y2="${pad + H}" stroke="${wallStroke}" stroke-width="7" />
+      <text x="${pad + W + 190}" y="${pad + H / 2}" text-anchor="middle" fill="${textMain}" font-family="ui-monospace, monospace" font-size="72" font-weight="700" transform="rotate(90 ${pad + W + 190} ${pad + H / 2})">H = ${H} mm</text>
+
+      <!-- Left Height Zones (Pastki 850 / Fartuk 600) -->
+      <text x="${pad - 55}" y="${toSvgY(baseH / 2)}" text-anchor="end" fill="${tape}" font-family="ui-monospace, monospace" font-size="58" font-weight="700">${baseH}</text>
+      <text x="${pad - 55}" y="${toSvgY(baseH + fartukH / 2)}" text-anchor="end" fill="${textMain}" font-family="ui-monospace, monospace" font-size="58" font-weight="700">${fartukH}</text>
+    </svg>
+  `;
+}
+
+// ============================================================================
+// 2. TEXNIK TOPSHIRIQ (TZ) & MIJOZGA TIJORAT TAKLIFI (A4 HTML RENDERER)
+// ============================================================================
+function renderTzAndOfferHtml(state, cutList, nesting, est, docMode = 'offer', snapshotDataUrl = '') {
+  const z = ensureZamerState(state);
+  const facadeMat = MATERIALS_CATALOG.find((m) => m.id === state.materials.facadeMatId)?.name || 'Maxsus fasad';
+  const bodyMat = MATERIALS_CATALOG.find((m) => m.id === state.materials.bodyMatId)?.name || 'Oq LDSP 16mm';
+  const ctMat = MATERIALS_CATALOG.find((m) => m.id === state.materials.countertopMatId)?.name || 'Stoleshnitsa 38mm';
+
+  const dateStr = new Date().toLocaleDateString('uz-UZ');
+  const prepayAmount = (est.sellPrice * (Number(z.prepayPct) || 50)) / 100;
+  const remainAmount = est.sellPrice - prepayAmount;
+
+  const stampHtml = `
+    <div class="joylan-stamp">
+      <div class="js-brand">
+        <div class="js-logo">J</div>
+        <div>
+          <strong>${z.companyName || 'MEBEL STUDIO'}</strong>
+          <span>${z.companyPhone || ''} · 3D Loyiha va Ishlab chiqarish</span>
+        </div>
+      </div>
+      <div>
+        <small>LOYIHA</small>
+        <b>${state.projectName}</b>
+      </div>
+      <div>
+        <small>XONA O‘LCHAMI</small>
+        <b>${state.room.width}×${state.room.depth}</b>
+      </div>
+      <div>
+        <small>MODUL / DETAL</small>
+        <b>${state.modules.length} / ${cutList.summary.totalPartsQty}</b>
+      </div>
+    </div>
+  `;
+
+  if (docMode === 'offer') {
+    const modRows = state.modules
+      .map(
+        (m, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${m.code}</strong></td>
+          <td>${m.name}</td>
+          <td>${m.wall === 'left' ? 'Chap devor (L)' : 'Asosiy devor (A)'}</td>
+          <td>${m.width} × ${m.height} × ${m.depth} mm</td>
+        </tr>
+      `
+      )
+      .join('');
+
+    return `
+      <div class="a4-sheet">
+        ${stampHtml}
+
+        <div class="a4-header-row">
+          <div>
+            <div class="a4-eyebrow">MIJOZ UCHUN TIJORAT TAKLIFI · TAKLIF PDF</div>
+            <h2 class="a4-title">${state.projectName} — 3D Loyiha va Narx Taklifi</h2>
+          </div>
+          <div class="a4-date">Sana: <strong>${dateStr}</strong></div>
+        </div>
+
+        <div class="a4-client-grid">
+          <div><span>Buyurtmachi (Mijoz):</span> <strong>${z.clientName}</strong></div>
+          <div><span>Telefon:</span> <strong>${z.clientPhone}</strong></div>
+          <div><span>O‘rnatish manzili:</span> <strong>${z.clientAddress}</strong></div>
+          <div><span>Tayyor bo‘lish muddati:</span> <strong>${z.deliveryDays} ish kuni</strong></div>
+        </div>
+
+        ${
+          snapshotDataUrl
+            ? `<div class="a4-hero-img">
+                 <img src="${snapshotDataUrl}" alt="3D Loyiha ko'rinishi" />
+               </div>`
+            : ''
+        }
+
+        <div class="a4-mat-box">
+          <div><small>FASAD MATERIALI</small><strong>${facadeMat}</strong></div>
+          <div><small>KORPUS MATERIALI</small><strong>${bodyMat} (${state.tech.ldspThickness} mm)</strong></div>
+          <div><small>STOLESHNITSA</small><strong>${ctMat} (${state.tech.countertopThickness} mm)</strong></div>
+          <div><small>KROMKA VA FURNITURA</small><strong>PVX ${state.tech.edgeThickness} mm · Dovodchik bilan</strong></div>
+        </div>
+
+        <h3 class="a4-sec-title">Loyihadagi modullar tarkibi (${state.modules.length} ta modul)</h3>
+        <table class="a4-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Kod</th>
+              <th>Modul nomi</th>
+              <th>Joylashuv</th>
+              <th>O‘lchami (Eni × Bal. × Chuq.)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${modRows || '<tr><td colspan="5">Modullar qo‘shilmagan</td></tr>'}
+          </tbody>
+        </table>
+
+        <div class="a4-price-ticket">
+          <div class="a4-pt-left">
+            <small>YAKUNIY BUYURTMA NARXI (O‘RNATIB BERISH BILAN)</small>
+            <div class="a4-pt-price">${formatSom(est.sellPrice)}</div>
+            <div class="a4-pt-note">Kafolat muddati: <strong>${z.warrantyMonths} oy</strong> · O‘lchash, 3D loyiha va yetkazib berish kiritilgan.</div>
+          </div>
+          <div class="a4-pt-right">
+            <div><span>Oldindan to‘lov (${z.prepayPct}% avans):</span> <strong>${formatSom(prepayAmount)}</strong></div>
+            <div><span>O‘rnatilgandan so‘ng qoldiq:</span> <strong>${formatSom(remainAmount)}</strong></div>
+            <div><span>Xona zamer izohi:</span> <span>${z.notes}</span></div>
+          </div>
+        </div>
+
+        <div class="a4-signatures">
+          <div>
+            <span>Ijrochi (${z.companyName}):</span>
+            <div class="sig-line">___________________ / Imzo</div>
+          </div>
+          <div>
+            <span>Buyurtmachi (${z.clientName}):</span>
+            <div class="sig-line">___________________ / Tasdiqlayman</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Workshop Technical Specification (TEXNIK TOPSHIRIQ - TZ)
+  const topPlanSvg = renderTopPlanBlueprintSvg(state, true);
+  const elevSvg = renderWallElevationSvg(state, true);
+
+  const hwRows = cutList.hardwareList
+    .map(
+      (h, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td><strong>${h.name}</strong></td>
+        <td>${h.type}</td>
+        <td><strong>${h.qty} ${h.unit}</strong></td>
+      </tr>
+    `
+    )
+    .join('');
+
+  return `
+    <div class="a4-sheet">
+      ${stampHtml}
+
+      <div class="a4-header-row">
+        <div>
+          <div class="a4-eyebrow">KORXONA VA SEX UCHUN · TEXNIK TOPSHIRIQ (TZ)</div>
+          <h2 class="a4-title">Ustaga og‘zaki tushuntirish shart emas — Chizma va Pasport</h2>
+        </div>
+        <div class="a4-date">Sana: <strong>${dateStr}</strong></div>
+      </div>
+
+      <div class="a4-client-grid">
+        <div><span>Mijoz / Obyekt:</span> <strong>${z.clientName} (${z.clientPhone})</strong></div>
+        <div><span>Manzil:</span> <strong>${z.clientAddress}</strong></div>
+        <div><span>Suv / Gaz markazi:</span> <strong>Suv: ${z.waterX} mm (H=${z.waterY}) · Gaz: ${z.gasX} mm (H=${z.gasY})</strong></div>
+        <div><span>Rozetkalar (220V):</span> <strong>${z.socketsX} mm (H=${z.socketHeight} mm)</strong></div>
+      </div>
+
+      <div class="a4-drawings-grid">
+        <div class="a4-drawing-box">
+          <div class="a4-drawing-label">01 · XONA REJASI VA ZAMER (TEPADAN KO‘RINISH)</div>
+          ${topPlanSvg}
+        </div>
+        <div class="a4-drawing-box">
+          <div class="a4-drawing-label">02 · OLD DEVOR RAZVYORTKASI VA KOMMUNIKATSIYA</div>
+          ${elevSvg}
+        </div>
+      </div>
+
+      <div class="a4-mat-box">
+        <div><small>JAMI LISTLAR (KROY)</small><strong>${nesting.totalSheets} list (KPD: ${nesting.avgUtil.toFixed(1)}%)</strong></div>
+        <div><small>PANEL MAYDONI</small><strong>${cutList.summary.totalArea.toFixed(2)} m²</strong></div>
+        <div><small>JAMI KROMKA PVX</small><strong>${cutList.summary.totalEdgeMeters.toFixed(1)} metr</strong></div>
+        <div><small>STOLESHNITSA UZUNLIGI</small><strong>${cutList.summary.totalCountertopMeters.toFixed(2)} pog.m</strong></div>
+      </div>
+
+      <h3 class="a4-sec-title">Furnitura va butlovchi qismlar (Sex uchun BOM)</h3>
+      <table class="a4-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Furnitura nomi</th>
+            <th>Turi</th>
+            <th>Kerakli miqdor</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${hwRows || '<tr><td colspan="4">Furnitura yo‘q</td></tr>'}
+        </tbody>
+      </table>
+
+      <div class="a4-notes-box">
+        <strong>Zamer va o‘rnatish bo‘yicha usta izohi:</strong> ${z.notes}
+      </div>
+    </div>
+  `;
+}
+
+
 // ===== js\telegram.js =====
 // Telegram Mini App (WebApp) Integration for Tablet & Mobile
 function getTg() {
@@ -4925,6 +6300,101 @@ class CadEngine3D {
     const bodyH = H - baseY - (mod.hasCountertop ? ctThick : 0);
     const innerD = D - 20;
 
+    const isFreestandingFridge = mod.appliance === 'fridge' && !mod.hasPlinth;
+
+    if (isFreestandingFridge) {
+      // Freestanding Stainless-Steel Refrigerator Body
+      const fridgeBodyMat = new THREE.MeshStandardMaterial({ color: '#8f98a6', roughness: 0.36, metalness: 0.55 });
+      const fridgeDoorMat = new THREE.MeshStandardMaterial({ color: '#cfd6df', roughness: 0.25, metalness: 0.52 });
+      const fridgeBodyH = bodyH - 20;
+      const bodyD = innerD;
+      // Short feet + main cabinet shell
+      this._addBox(group, W - 8, fridgeBodyH, bodyD, W / 2, baseY + 20 + fridgeBodyH / 2, bodyD / 2, fridgeBodyMat);
+
+      if (mod.fridgeStyle === 'side-by-side' || W >= 850) {
+        const doorW = (W - 20) / 2;
+        const leftDoorX = 8 + doorW / 2;
+        const rightDoorX = 12 + doorW + doorW / 2;
+        const doorY = baseY + 20 + fridgeBodyH / 2;
+        // Left & Right vertical doors
+        this._addBox(group, doorW, fridgeBodyH - 12, 34, leftDoorX, doorY, bodyD + 17, fridgeDoorMat, true);
+        this._addBox(group, doorW, fridgeBodyH - 12, 34, rightDoorX, doorY, bodyD + 17, fridgeDoorMat, true);
+        // Vertical handles near center seam
+        this._addBox(group, 14, 460, 24, W / 2 - 42, doorY + 40, bodyD + 44, metalMat, true);
+        this._addBox(group, 14, 460, 24, W / 2 + 42, doorY + 40, bodyD + 44, metalMat, true);
+        // Water & ice dispenser + LED display on left door
+        this._addBox(group, 140, 240, 12, leftDoorX - 20, doorY + 140, bodyD + 36, darkMetalMat, true);
+        const ledMat = new THREE.MeshStandardMaterial({ color: '#38bdf8', emissive: '#0284c7', emissiveIntensity: 0.7 });
+        this._addBox(group, 90, 28, 6, leftDoorX - 20, doorY + 220, bodyD + 42, ledMat, true);
+      } else {
+        // Standard 600mm top fridge + bottom freezer
+        const topH = fridgeBodyH * 0.62;
+        const botH = fridgeBodyH * 0.35;
+        this._addBox(group, W - 12, topH, 34, W / 2, baseY + 20 + botH + topH / 2 + 10, bodyD + 17, fridgeDoorMat, true);
+        this._addBox(group, W - 12, botH, 34, W / 2, baseY + 20 + botH / 2, bodyD + 17, fridgeDoorMat, true);
+        this._addBox(group, 14, 340, 22, 34, baseY + 20 + botH + topH / 2, bodyD + 44, metalMat, true);
+        this._addBox(group, 14, 220, 22, 34, baseY + 20 + botH / 2, bodyD + 44, metalMat, true);
+      }
+      this.furnitureGroup.add(group);
+      this.moduleGroups.set(mod.id, group);
+      return;
+    }
+
+    if (mod.appliance === 'washing_machine') {
+      const wmBodyMat = new THREE.MeshStandardMaterial({ color: '#e6ebf2', roughness: 0.28, metalness: 0.12 });
+      const wmTrimMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.35, metalness: 0.55 });
+      const wmGlassMat = new THREE.MeshStandardMaterial({ color: '#0b1220', roughness: 0.08, metalness: 0.85, transparent: true, opacity: 0.92 });
+      const ledMat = new THREE.MeshStandardMaterial({ color: '#38bdf8', emissive: '#0284c7', emissiveIntensity: 0.8 });
+
+      const wmH = mod.hasCountertop ? bodyH : H - 12;
+      const wmY = mod.hasCountertop ? baseY : 12;
+      const wmD = innerD;
+
+      // Feet + Main white cabinet body
+      this._addBox(group, W - 8, wmH, wmD, W / 2, wmY + wmH / 2, wmD / 2, wmBodyMat);
+      // Control panel bezel seam
+      this._addBox(group, W - 12, 118, 12, W / 2, wmY + wmH - 64, wmD + 6, wmBodyMat, true);
+      this._addBox(group, W - 10, 4, 14, W / 2, wmY + wmH - 124, wmD + 7, wmTrimMat, true);
+      // Detergent drawer (top-left)
+      this._addBox(group, 150, 72, 18, 96, wmY + wmH - 64, wmD + 10, wmBodyMat, true);
+      this._addBox(group, 90, 10, 10, 96, wmY + wmH - 52, wmD + 20, wmTrimMat, true);
+      // Program selector knob (center)
+      const knobGeo = new THREE.CylinderGeometry(0.024, 0.026, 0.022, 20);
+      const knob = new THREE.Mesh(knobGeo, metalMat);
+      knob.rotation.x = Math.PI / 2;
+      knob.position.set((W / 2) * SCALE, (wmY + wmH - 64) * SCALE, (wmD + 20) * SCALE);
+      group.add(knob);
+      // Digital LED display (top-right)
+      this._addBox(group, 130, 56, 8, W - 92, wmY + wmH - 64, wmD + 14, darkMetalMat, true);
+      this._addBox(group, 72, 24, 6, W - 92, wmY + wmH - 64, wmD + 19, ledMat, true);
+      // Front-loading circular door ring + glass porthole
+      const drumY = wmY + (wmH - 124) * 0.54;
+      const outerRingGeo = new THREE.CylinderGeometry(0.205, 0.21, 0.036, 36);
+      const outerRing = new THREE.Mesh(outerRingGeo, wmTrimMat);
+      outerRing.rotation.x = Math.PI / 2;
+      outerRing.position.set((W / 2) * SCALE, drumY * SCALE, (wmD + 18) * SCALE);
+      group.add(outerRing);
+
+      const glassDiscGeo = new THREE.CylinderGeometry(0.16, 0.16, 0.042, 32);
+      const glassDisc = new THREE.Mesh(glassDiscGeo, wmGlassMat);
+      glassDisc.rotation.x = Math.PI / 2;
+      glassDisc.position.set((W / 2) * SCALE, drumY * SCALE, (wmD + 20) * SCALE);
+      group.add(glassDisc);
+
+      // Lower filter hatch
+      this._addBox(group, 100, 56, 6, W - 90, wmY + 56, wmD + 4, wmTrimMat, true);
+
+      // Optional countertop above under-counter machine
+      if (mod.hasCountertop) {
+        const ctD = D + 20;
+        this._addBox(group, W, ctThick, ctD, W / 2, wmY + wmH + ctThick / 2, ctD / 2, ctMat);
+      }
+
+      this.furnitureGroup.add(group);
+      this.moduleGroups.set(mod.id, group);
+      return;
+    }
+
     // 1. Plinth (Sokol)
     if (mod.hasPlinth) {
       const plinthMat = new THREE.MeshStandardMaterial({ color: '#18202c', roughness: 0.8 });
@@ -5249,6 +6719,16 @@ class CadEngine3D {
 
 
 
+import {
+  defaultZamerState,
+  ensureZamerState,
+  syncCommsFromModules,
+  inspectZamerDiagnostics,
+  renderTopPlanBlueprintSvg,
+  renderWallElevationSvg,
+  renderTzAndOfferHtml,
+} from './joylan_tools.js';
+
 const STORAGE_CURRENT_KEY = 'mebel_studio_pro_current_v1';
 const STORAGE_PROJECTS_KEY = 'mebel_studio_pro_saved_v1';
 
@@ -5295,6 +6775,7 @@ function defaultState() {
     },
     modules: [],
     selectedId: null,
+    zamer: defaultZamerState(),
   };
 }
 
@@ -5339,6 +6820,9 @@ let replaceClickMode = false;
 let activeLevel = 'base';
 let activeFilter = 'all';
 let activeMatCat = 'all';
+let activeTzDocMode = 'offer';
+let tzCachedSnapshot = '';
+let clientPresentationActive = false;
 let engine = null;
 
 // --- HELPERS ---
@@ -5562,6 +7046,9 @@ function renderAll(resetCam = false) {
   renderPartsView(cutList);
   renderNestingView(nesting, cutList);
   renderEstimateView(est);
+  renderZamerView();
+  renderTzView(cutList, nesting, est);
+  renderClientPresentBar(est);
   renderSavedProjects();
 }
 
@@ -5569,6 +7056,10 @@ function renderAll(resetCam = false) {
 function renderCatalog() {
   const grid = document.getElementById('catalogGrid');
   const q = (document.getElementById('catalogSearch')?.value || '').trim().toLowerCase();
+  const filterTabs = document.getElementById('catFilterTabs');
+  if (filterTabs) {
+    filterTabs.style.display = state.mode === 'wardrobe' || activeLevel === 'texnika' ? 'none' : '';
+  }
   const items = MODULE_CATALOG.filter((item) => {
     if (q) {
       return (
@@ -5579,6 +7070,8 @@ function renderCatalog() {
     }
     if (state.mode === 'wardrobe') return item.mode === 'wardrobe';
     if (item.mode !== 'kitchen') return false;
+    if (activeLevel === 'texnika') return item.category === 'texnika';
+    if (item.category === 'texnika') return false;
     if (item.level !== activeLevel) return false;
     if (activeFilter !== 'all' && item.category !== activeFilter) return false;
     return true;
@@ -6060,6 +7553,176 @@ function renderEstimateView(est) {
   document.getElementById('estCostTotal').textContent = formatSom(est.totalCost);
   document.getElementById('estProfitTotal').textContent = formatSom(est.profit);
   document.getElementById('estSellTotal').textContent = formatSom(est.sellPrice);
+}
+
+// --- ZAMER & 2D BLUEPRINT VIEW (JOYLAN) ---
+function renderZamerView() {
+  const z = ensureZamerState(state);
+  const map = {
+    zamWaterX: 'waterX',
+    zamWaterY: 'waterY',
+    zamGasX: 'gasX',
+    zamGasY: 'gasY',
+    zamVentX: 'ventX',
+    zamVentY: 'ventY',
+    zamSocketsX: 'socketsX',
+    zamSocketH: 'socketHeight',
+    zamDoorWidth: 'doorWidth',
+    zamWindowWall: 'windowWall',
+    zamWindowWidth: 'windowWidth',
+    zamWindowPos: 'windowPos',
+    zamNotes: 'notes',
+  };
+  Object.entries(map).forEach(([elId, key]) => {
+    const el = document.getElementById(elId);
+    if (el && document.activeElement !== el) {
+      el.value = z[key] ?? '';
+    }
+  });
+
+  const warnings = inspectZamerDiagnostics(state);
+  const alertsEl = document.getElementById('zamerAlerts');
+  if (alertsEl) {
+    if (warnings.length === 0) {
+      alertsEl.innerHTML = `<div class="zamer-ok">✓ Moyka va plita modullari Suv (${z.waterX} mm) hamda Gaz (${z.gasX} mm) nuqtalariga mos joylashgan.</div>`;
+    } else {
+      alertsEl.innerHTML = warnings.map((w) => `<div class="zamer-warn">${w}</div>`).join('');
+    }
+  }
+
+  const topWrap = document.getElementById('zamerTopPlanWrap');
+  if (topWrap) topWrap.innerHTML = renderTopPlanBlueprintSvg(state, false);
+
+  const elevWrap = document.getElementById('zamerElevWrap');
+  if (elevWrap) elevWrap.innerHTML = renderWallElevationSvg(state, false);
+}
+
+// --- TEXNIK TOPSHIRIQ (TZ) & TAKLIF PDF VIEW (JOYLAN) ---
+function renderTzView(cutList, nesting, est) {
+  const z = ensureZamerState(state);
+  const map = {
+    tzClientName: 'clientName',
+    tzClientPhone: 'clientPhone',
+    tzClientAddress: 'clientAddress',
+    tzCompanyName: 'companyName',
+    tzCompanyPhone: 'companyPhone',
+    tzDeliveryDays: 'deliveryDays',
+    tzPrepayPct: 'prepayPct',
+    tzWarrantyMonths: 'warrantyMonths',
+  };
+  Object.entries(map).forEach(([elId, key]) => {
+    const el = document.getElementById(elId);
+    if (el && document.activeElement !== el) {
+      el.value = z[key] ?? '';
+    }
+  });
+
+  if (!tzCachedSnapshot && engine) {
+    try {
+      tzCachedSnapshot = engine.exportPng(1100, 620);
+    } catch (_) {}
+  }
+
+  const previewEl = document.getElementById('tzPaperPreview');
+  if (previewEl) {
+    previewEl.innerHTML = renderTzAndOfferHtml(state, cutList, nesting, est, activeTzDocMode, tzCachedSnapshot);
+  }
+}
+
+// --- CLIENT PRESENTATION BAR (JOYLAN #mijoz / Taqdimot) ---
+function renderClientPresentBar(est) {
+  const bar = document.getElementById('clientPresentBar');
+  if (!bar) return;
+  document.getElementById('cpTitle').textContent = state.projectName || 'Mening oshxonam';
+  document.getElementById('cpMeta').textContent = `Xona: ${state.room.width} × ${state.room.depth} × ${state.room.height} mm · ${state.modules.length} modul`;
+  document.getElementById('cpSellPrice').textContent = formatSom(est.sellPrice);
+
+  const swWrap = document.getElementById('cpSwatches');
+  if (swWrap && !swWrap.dataset.ready) {
+    const facadeMats = MATERIALS_CATALOG.filter((m) => m.cat === 'lmdf' || m.cat === 'ldsp').slice(0, 7);
+    swWrap.innerHTML = facadeMats
+      .map(
+        (m) => `
+        <button class="cp-mat-pill" data-cp-mat="${m.id}" title="${m.name}">
+          <span class="cp-dot" style="background:${m.color}"></span>
+          <span>${m.name.split('(')[0].trim()}</span>
+        </button>
+      `
+      )
+      .join('');
+    swWrap.dataset.ready = '1';
+    swWrap.querySelectorAll('[data-cp-mat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mat = MATERIALS_CATALOG.find((m) => m.id === btn.dataset.cpMat);
+        if (!mat) return;
+        state.materials.facadeMatId = mat.id;
+        state.materials.facadeColor = mat.color;
+        state.modules.forEach((m) => (m.facadeMatId = mat.id));
+        tzCachedSnapshot = '';
+        commitChange(`Mijoz tanlovi: ${mat.name}`);
+      });
+    });
+  }
+}
+
+// --- "DUB YOKI OQ?" 2 XIL FASADNI SOLISHTIRISH (JOYLAN #render) ---
+function openCompareModal() {
+  const modal = document.getElementById('compareModal');
+  const selLeft = document.getElementById('cmpMatLeft');
+  const selRight = document.getElementById('cmpMatRight');
+  const facadeMats = MATERIALS_CATALOG.filter((m) => m.cat === 'lmdf' || m.cat === 'ldsp');
+
+  if (!selLeft.options.length) {
+    const opts = facadeMats.map((m) => `<option value="${m.id}">${m.name}</option>`).join('');
+    selLeft.innerHTML = opts;
+    selRight.innerHTML = opts;
+
+    const oak = facadeMats.find((m) => m.name.toLowerCase().includes('dub') || m.name.toLowerCase().includes('eman') || m.name.toLowerCase().includes('votan')) || facadeMats[0];
+    const white = facadeMats.find((m) => m.name.toLowerCase().includes('oq') || m.name.toLowerCase().includes('kashmir') || m.name.toLowerCase().includes('krem')) || facadeMats[1] || facadeMats[0];
+    if (oak) selLeft.value = oak.id;
+    if (white) selRight.value = white.id;
+  }
+
+  runCompareSnapshots();
+  modal.showModal();
+}
+
+function runCompareSnapshots() {
+  if (!engine) return;
+  const selLeft = document.getElementById('cmpMatLeft');
+  const selRight = document.getElementById('cmpMatRight');
+  const matA = MATERIALS_CATALOG.find((m) => m.id === selLeft.value) || MATERIALS_CATALOG[0];
+  const matB = MATERIALS_CATALOG.find((m) => m.id === selRight.value) || MATERIALS_CATALOG[1];
+
+  // Backup current materials
+  const origFacadeId = state.materials.facadeMatId;
+  const origFacadeColor = state.materials.facadeColor;
+  const origModFacades = state.modules.map((m) => m.facadeMatId);
+
+  // Render Left (Mat A)
+  state.materials.facadeMatId = matA.id;
+  state.materials.facadeColor = matA.color;
+  state.modules.forEach((m) => (m.facadeMatId = matA.id));
+  engine.rebuild(state);
+  const imgA = engine.exportPng(1280, 760);
+
+  // Render Right (Mat B)
+  state.materials.facadeMatId = matB.id;
+  state.materials.facadeColor = matB.color;
+  state.modules.forEach((m) => (m.facadeMatId = matB.id));
+  engine.rebuild(state);
+  const imgB = engine.exportPng(1280, 760);
+
+  // Restore original materials
+  state.materials.facadeMatId = origFacadeId;
+  state.materials.facadeColor = origFacadeColor;
+  state.modules.forEach((m, i) => (m.facadeMatId = origModFacades[i]));
+  engine.rebuild(state);
+
+  document.getElementById('cmpImgLeft').src = imgA;
+  document.getElementById('cmpImgRight').src = imgB;
+  document.getElementById('cmpLabelLeft').textContent = matA.name;
+  document.getElementById('cmpLabelRight').textContent = matB.name;
 }
 
 // --- SAVED PROJECTS ---
@@ -6700,6 +8363,168 @@ function bindUI() {
   // Modal close buttons
   document.querySelectorAll('[data-close]').forEach((btn) => {
     btn.addEventListener('click', () => document.getElementById(btn.dataset.close).close());
+  });
+
+  // --- JOYLAN FEATURES BINDINGS ---
+  // 1. Zamer inputs
+  const zamerInputMap = {
+    zamWaterX: ['waterX', true],
+    zamWaterY: ['waterY', true],
+    zamGasX: ['gasX', true],
+    zamGasY: ['gasY', true],
+    zamVentX: ['ventX', true],
+    zamVentY: ['ventY', true],
+    zamSocketsX: ['socketsX', false],
+    zamSocketH: ['socketHeight', true],
+    zamDoorWidth: ['doorWidth', true],
+    zamWindowWall: ['windowWall', false],
+    zamWindowWidth: ['windowWidth', true],
+    zamWindowPos: ['windowPos', true],
+    zamNotes: ['notes', false],
+  };
+  Object.entries(zamerInputMap).forEach(([elId, [key, isNum]]) => {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      const z = ensureZamerState(state);
+      z[key] = isNum ? Number(el.value) || 0 : el.value;
+      autoSaveCurrent();
+      renderZamerView();
+    });
+  });
+
+  document.getElementById('btnAutoSyncComms')?.addEventListener('click', () => {
+    const res = syncCommsFromModules(state);
+    autoSaveCurrent();
+    renderAll();
+    toast(`Suv (${res.waterX} mm) va Gaz (${res.gasX} mm) 3D modullardan avtomatik olindi!`);
+  });
+
+  document.getElementById('btnGoTzFromZamer')?.addEventListener('click', () => {
+    activeTzDocMode = 'tz';
+    document.querySelectorAll('#tzDocModeTabs .btn').forEach((b) => {
+      const active = b.dataset.tzmode === 'tz';
+      b.classList.toggle('btn-amber', active);
+      b.classList.toggle('btn-ghost', !active);
+    });
+    switchView('tz');
+  });
+
+  // 2. TZ & Offer PDF inputs
+  const tzInputMap = {
+    tzClientName: ['clientName', false],
+    tzClientPhone: ['clientPhone', false],
+    tzClientAddress: ['clientAddress', false],
+    tzCompanyName: ['companyName', false],
+    tzCompanyPhone: ['companyPhone', false],
+    tzDeliveryDays: ['deliveryDays', true],
+    tzPrepayPct: ['prepayPct', true],
+    tzWarrantyMonths: ['warrantyMonths', true],
+  };
+  Object.entries(tzInputMap).forEach(([elId, [key, isNum]]) => {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      const z = ensureZamerState(state);
+      z[key] = isNum ? Number(el.value) || 0 : el.value;
+      autoSaveCurrent();
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll('#tzDocModeTabs .btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeTzDocMode = btn.dataset.tzmode;
+      document.querySelectorAll('#tzDocModeTabs .btn').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('btn-amber', active);
+        b.classList.toggle('btn-ghost', !active);
+      });
+      renderAll();
+    });
+  });
+
+  document.getElementById('btnRefreshTzSnap')?.addEventListener('click', () => {
+    if (engine) {
+      tzCachedSnapshot = engine.exportPng(1100, 620);
+      renderAll();
+      toast('3D loyiha rasmi yangilandi!');
+    }
+  });
+
+  document.getElementById('btnPrintTzDoc')?.addEventListener('click', () => window.print());
+
+  // 3. "Dub yoki Oq?" Before/After Compare Slider
+  document.getElementById('btnCompareFacades')?.addEventListener('click', openCompareModal);
+  document.getElementById('btnCpCompare')?.addEventListener('click', openCompareModal);
+  document.getElementById('btnRunCompareRender')?.addEventListener('click', runCompareSnapshots);
+  document.getElementById('cmpMatLeft')?.addEventListener('change', runCompareSnapshots);
+  document.getElementById('cmpMatRight')?.addEventListener('change', runCompareSnapshots);
+
+  const cmpSlider = document.getElementById('joylanCmpSlider');
+  if (cmpSlider) {
+    let dragging = false;
+    const setCmpPct = (pct) => {
+      const c = Math.max(2, Math.min(98, pct));
+      cmpSlider.style.setProperty('--x', `${c}%`);
+      cmpSlider.setAttribute('aria-valuenow', Math.round(c));
+    };
+    const updateFromX = (clientX) => {
+      const r = cmpSlider.getBoundingClientRect();
+      if (!r.width) return;
+      setCmpPct(((clientX - r.left) / r.width) * 100);
+    };
+    cmpSlider.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      try { cmpSlider.setPointerCapture(e.pointerId); } catch (_) {}
+      updateFromX(e.clientX);
+    });
+    cmpSlider.addEventListener('pointermove', (e) => {
+      if (dragging) updateFromX(e.clientX);
+    });
+    cmpSlider.addEventListener('pointerup', () => (dragging = false));
+    cmpSlider.addEventListener('pointercancel', () => (dragging = false));
+    cmpSlider.addEventListener('keydown', (e) => {
+      const cur = parseFloat(cmpSlider.style.getPropertyValue('--x')) || 50;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setCmpPct(cur - 4); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); setCmpPct(cur + 4); }
+    });
+  }
+
+  // 4. Client Presentation Mode (Taqdimot)
+  const setClientPresentMode = (active) => {
+    clientPresentationActive = active;
+    const ws = document.getElementById('view-studio');
+    const shell = document.querySelector('.app-shell');
+    const bar = document.getElementById('clientPresentBar');
+    const btn = document.getElementById('btnClientPresent');
+    if (active) {
+      switchView('studio');
+      ws.classList.add('expanded-3d', 'client-present-mode');
+      shell.classList.add('sidebar-collapsed');
+      if (bar) bar.style.display = 'flex';
+      if (btn) btn.classList.add('active-toggle');
+      toast('Mijozga Taqdimot rejimi yoqildi (tannarx va foyda yashirildi).');
+    } else {
+      ws.classList.remove('expanded-3d', 'client-present-mode', 'hide-catalog', 'hide-inspector');
+      shell.classList.remove('sidebar-collapsed');
+      if (bar) bar.style.display = 'none';
+      if (btn) btn.classList.remove('active-toggle');
+    }
+    setTimeout(() => engine && engine.resize(), 180);
+  };
+
+  document.getElementById('btnClientPresent')?.addEventListener('click', () => {
+    setClientPresentMode(!clientPresentationActive);
+  });
+  document.getElementById('btnExitClientPresent')?.addEventListener('click', () => {
+    setClientPresentMode(false);
+  });
+  document.getElementById('btnCpOfferPdf')?.addEventListener('click', () => {
+    setClientPresentMode(false);
+    activeTzDocMode = 'offer';
+    if (engine) tzCachedSnapshot = engine.exportPng(1100, 620);
+    switchView('tz');
   });
 
   // Keyboard shortcuts
