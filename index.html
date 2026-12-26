@@ -5938,11 +5938,14 @@ class CadEngine3D {
       const deltaMm = ((isLeft ? hitVec.z - startHit.z : hitVec.x - startHit.x) / SCALE);
       let rawPos = Math.max(0, Math.round((startPos + deltaMm) / 10) * 10);
 
-      // Magnetic snapping to adjacent modules on same wall
+      // Magnetic snapping to adjacent modules on same wall & level group
       const SNAP = 45;
-      const others = this._latestState.modules.filter(
-        (m) => m.id !== mod.id && (m.wall || 'back') === (mod.wall || 'back')
-      );
+      const isModFloor = mod.level === 'base' || mod.level === 'penal';
+      const others = this._latestState.modules.filter((m) => {
+        if (m.id === mod.id || (m.wall || 'back') !== (mod.wall || 'back')) return false;
+        const oFloor = m.level === 'base' || m.level === 'penal';
+        return isModFloor ? oFloor : m.level === mod.level;
+      });
       for (const o of others) {
         const oStart = isLeft ? o.z : o.x;
         const oEnd = oStart + o.width;
@@ -6039,34 +6042,91 @@ class CadEngine3D {
     this.pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
     this.raycaster.setFromCamera(this.pointer, this.camera);
 
-    // 1. Check if dropped ON TOP of an existing 3D module -> REPLACE it!
+    const isFloor = template.level === 'base' || template.level === 'penal';
+    const roomW = (state.room.width || 3600) * SCALE;
+    const roomD = (state.room.depth || 2400) * SCALE;
+    const roomH = (state.room.height || 3000) * SCALE;
+
+    // 1. Check if dropped ON TOP of an existing 3D module
+    // Only replace if same level group; otherwise use its wall to place above/beside it!
+    let hitWallHint = null;
+    let hitPosHint = null;
     const hits = this.raycaster.intersectObjects(this.furnitureGroup.children, true);
     for (const hit of hits) {
       if (!hit.object.isMesh || !hit.object.visible) continue;
       let obj = hit.object;
       while (obj && obj !== this.furnitureGroup) {
         if (obj.userData && obj.userData.moduleId) {
-          return { type: 'replace', moduleId: obj.userData.moduleId };
+          const hitMod = state.modules.find((m) => m.id === obj.userData.moduleId);
+          if (hitMod) {
+            const hitIsFloor = hitMod.level === 'base' || hitMod.level === 'penal';
+            if (isFloor ? hitIsFloor : hitMod.level === template.level) {
+              return { type: 'replace', moduleId: hitMod.id };
+            }
+            // Different level (e.g. dragging an upper cabinet over a base cabinet on Wall L)
+            hitWallHint = hitMod.wall || 'back';
+            hitPosHint = hitWallHint === 'left' ? Math.round(hit.point.z / SCALE) : Math.round(hit.point.x / SCALE);
+          }
+          break;
         }
         obj = obj.parent;
       }
+      if (hitWallHint) break;
     }
 
-    // 2. Dropped on empty space -> intersect floor plane and snap to nearest block!
-    const floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-    const pt = new THREE.Vector3();
-    if (!this.raycaster.ray.intersectPlane(floorPlane, pt)) {
-      return { type: 'append' };
+    // 2. Determine target wall & position using actual vertical wall planes for upper/mezzanine
+    let wall = hitWallHint;
+    let rawPos = hitPosHint;
+
+    if (!wall) {
+      const backPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0); // z = 0
+      const leftPlane = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0); // x = 0
+      const backPt = new THREE.Vector3();
+      const leftPt = new THREE.Vector3();
+      const rayOrigin = this.raycaster.ray.origin;
+
+      const hitBack = this.raycaster.ray.intersectPlane(backPlane, backPt)
+        && backPt.x >= -0.05 && backPt.x <= roomW + 0.4
+        && backPt.y >= -0.05 && backPt.y <= roomH + 0.4;
+      const hitLeft = this.raycaster.ray.intersectPlane(leftPlane, leftPt)
+        && leftPt.z >= -0.05 && leftPt.z <= roomD + 0.4
+        && leftPt.y >= -0.05 && leftPt.y <= roomH + 0.4;
+
+      if (!isFloor && (hitBack || hitLeft)) {
+        // For upper & mezzanine cabinets, prefer the closer vertical wall hit
+        const dBack = hitBack ? rayOrigin.distanceTo(backPt) : Infinity;
+        const dLeft = hitLeft ? rayOrigin.distanceTo(leftPt) : Infinity;
+        if (dLeft < dBack) {
+          wall = 'left';
+          rawPos = Math.max(0, Math.round(leftPt.z / SCALE));
+        } else {
+          wall = 'back';
+          rawPos = Math.max(0, Math.round(backPt.x / SCALE));
+        }
+      } else {
+        // Fallback to floor plane intersection
+        const floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+        const pt = new THREE.Vector3();
+        if (!this.raycaster.ray.intersectPlane(floorPlane, pt)) {
+          if (hitLeft) {
+            wall = 'left';
+            rawPos = Math.max(0, Math.round(leftPt.z / SCALE));
+          } else if (hitBack) {
+            wall = 'back';
+            rawPos = Math.max(0, Math.round(backPt.x / SCALE));
+          } else {
+            return { type: 'append' };
+          }
+        } else {
+          const hitXmm = Math.max(0, Math.round(pt.x / SCALE));
+          const hitZmm = Math.max(0, Math.round(pt.z / SCALE));
+          // Decide wall: if closer to left wall (x < 700 and z > 650), snap to left wall L
+          wall = hitXmm < 700 && hitZmm > 650 ? 'left' : 'back';
+          rawPos = wall === 'left' ? hitZmm : hitXmm;
+        }
+      }
     }
 
-    const hitXmm = Math.max(0, Math.round(pt.x / SCALE));
-    const hitZmm = Math.max(0, Math.round(pt.z / SCALE));
-
-    // Decide wall: if closer to left wall (x < 700 and z > 650), snap to left wall L
-    const wall = hitXmm < 700 && hitZmm > 650 ? 'left' : 'back';
-    const rawPos = wall === 'left' ? hitZmm : hitXmm;
-
-    const isFloor = template.level === 'base' || template.level === 'penal';
     const sameRow = state.modules.filter(
       (m) =>
         (m.wall || 'back') === wall &&
@@ -6074,7 +6134,7 @@ class CadEngine3D {
     );
 
     // Magnetically snap to the closest existing block on that wall
-    let snappedPos = Math.round(rawPos / 10) * 10;
+    let snappedPos = Math.round(Math.max(0, rawPos) / 10) * 10;
     if (sameRow.length > 0) {
       let bestDist = Infinity;
       let bestPos = snappedPos;
@@ -6952,6 +7012,9 @@ function addModuleFromCatalog(template) {
     z: wall === 'left' ? nextPos : 0,
   });
   state.modules.push(mod);
+  if (wall === 'left' && template.level === 'upper') {
+    relayoutLevel('upper', 'back');
+  }
   state.selectedId = mod.id;
   commitChange(`"${mod.name}" (${wall === 'left' ? 'Devor L' : 'Devor A'}) qatoriga ulandi.`);
 }
@@ -7249,6 +7312,9 @@ function renderCatalog() {
             z: wall === 'left' ? lastTarget.pos : 0,
           });
           state.modules.push(mod);
+          if (wall === 'left' && tmpl.level === 'upper') {
+            relayoutLevel('upper', 'back');
+          }
           state.selectedId = mod.id;
           tgHaptic('medium');
           commitChange(`"${mod.code}" magnit bilan ${lastTarget.pos} mm ga yopishtirildi!`);
@@ -8004,8 +8070,10 @@ function bindUI() {
     state.room.backsplashHeight = Number(document.getElementById('backsplashHeight').value) || 600;
     state.room.baseDepth = Number(document.getElementById('baseDepth').value) || 580;
     state.room.upperDepth = Number(document.getElementById('upperDepth').value) || 320;
-    relayoutLevel('upper');
-    relayoutLevel('mezzanine');
+    relayoutLevel('upper', 'back');
+    relayoutLevel('upper', 'left');
+    relayoutLevel('mezzanine', 'back');
+    relayoutLevel('mezzanine', 'left');
     commitChange('Xona o‘lchamlari qo‘llandi.');
   });
 
@@ -8191,7 +8259,7 @@ function bindUI() {
     if (!mod) return;
     const copy = { ...JSON.parse(JSON.stringify(mod)), id: `mod_${Date.now()}_${idCounter++}` };
     state.modules.push(copy);
-    relayoutLevel(copy.level);
+    relayoutLevel(copy.level, copy.wall || 'back');
     state.selectedId = copy.id;
     commitChange('Modul nusxalandi.');
   });
